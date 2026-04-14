@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshit Panwar — MBA | IIT Roorkee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a18;
+    --ink-muted: #5a5a56;
+    --ink-faint: #9a9a94;
+    --paper: #faf9f5;
+    --paper-warm: #f2f0e8;
+    --paper-card: #ffffff;
+    --accent: #b5600d;
+    --accent-light: #f5e6d3;
+    --accent-dark: #7a3f08;
+    --border: rgba(26,26,24,0.12);
+    --border-strong: rgba(26,26,24,0.22);
+    --gold: #c8942a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── SCROLL PROGRESS ── */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: var(--accent); width: 0%; z-index: 1000;
+    transition: width 0.1s linear;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(250,249,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--ink); text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 400; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--ink-muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    font-size: 13px; font-weight: 500; letter-spacing: 0.05em;
+    padding: 0.5rem 1.4rem; border: 1px solid var(--ink);
+    color: var(--ink); text-decoration: none;
+    transition: all 0.2s; text-transform: uppercase;
+  }
+  .nav-cta:hover { background: var(--ink); color: var(--paper); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 10rem 4rem 6rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500;
+    margin-bottom: 2rem;
+  }
+  .hero-tag::before {
+    content: ''; width: 28px; height: 1px; background: var(--accent);
+  }
+  h1.hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 700; line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  h1.hero-name em {
+    font-style: italic; color: var(--accent);
+  }
+  .hero-desc {
+    max-width: 540px;
+    font-size: 1.05rem; color: var(--ink-muted);
+    line-height: 1.75; margin-bottom: 3rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 2.2rem;
+    background: var(--ink); color: var(--paper);
+    font-size: 13px; font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; text-decoration: none;
+    transition: all 0.25s; border: 1px solid var(--ink);
+  }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 2.2rem;
+    background: transparent; color: var(--ink);
+    font-size: 13px; font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; text-decoration: none;
+    border: 1px solid var(--border-strong);
+    transition: all 0.25s;
+  }
+  .btn-outline:hover { border-color: var(--ink); }
+  .hero-stats {
+    position: absolute; right: 4rem; bottom: 6rem;
+    display: flex; gap: 3rem;
+  }
+  .stat { text-align: right; }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 700;
+    color: var(--ink); line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-faint);
+  }
+  .hero-line {
+    position: absolute; bottom: 0; left: 4rem; right: 4rem;
+    height: 0.5px; background: var(--border);
+  }
+  .scroll-hint {
+    position: absolute; bottom: 3rem; left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ink-faint);
+    display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+  }
+  .scroll-arrow {
+    width: 1px; height: 40px; background: var(--ink-faint);
+    position: relative; overflow: hidden;
+  }
+  .scroll-arrow::after {
+    content: ''; position: absolute;
+    top: -100%; left: 0; width: 100%; height: 100%;
+    background: var(--accent);
+    animation: scrollDrop 1.5s ease-in-out infinite;
+  }
+  @keyframes scrollDrop {
+    0% { top: -100%; } 100% { top: 100%; }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 7rem 4rem; }
+  .section-label {
+    font-size: 11px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--accent);
+    font-weight: 500; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::after {
+    content: ''; flex: 0 0 40px; height: 0.5px; background: var(--accent);
+  }
+  h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; line-height: 1.2;
+    color: var(--ink); margin-bottom: 1rem;
+  }
+  h2.section-title em { font-style: italic; color: var(--accent); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--paper-warm); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: start;
+    margin-top: 3rem;
+  }
+  .about-text p {
+    color: var(--ink-muted); margin-bottom: 1.2rem;
+    font-size: 1rem; line-height: 1.8;
+  }
+  .about-highlights {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px; border: 1px solid var(--border);
+    background: var(--border); margin-top: 2rem;
+  }
+  .highlight-card {
+    background: var(--paper-warm);
+    padding: 1.5rem; text-align: center;
+  }
+  .highlight-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--accent); display: block;
+  }
+  .highlight-text {
+    font-size: 12px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--ink-muted);
+    margin-top: 0.3rem;
+  }
+  .about-aside h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; margin-bottom: 1rem; color: var(--ink);
+  }
+  .domain-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem;
+  }
+  .tag {
+    font-size: 12px; letter-spacing: 0.04em;
+    padding: 0.35rem 0.85rem;
+    border: 0.5px solid var(--border-strong);
+    color: var(--ink-muted);
+    background: var(--paper-card);
+  }
+  .tag.accent {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    color: var(--accent-dark);
+  }
+  .edu-card {
+    border: 0.5px solid var(--border);
+    background: var(--paper-card);
+    padding: 1.5rem; margin-bottom: 1rem;
+    position: relative;
+  }
+  .edu-card::before {
+    content: ''; position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--accent);
+  }
+  .edu-inst {
+    font-weight: 500; font-size: 0.95rem; color: var(--ink);
+  }
+  .edu-degree {
+    font-size: 13px; color: var(--ink-muted); margin-top: 0.25rem;
+  }
+  .edu-year {
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-faint); margin-top: 0.4rem;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { border-top: 0.5px solid var(--border); }
+  .exp-timeline { margin-top: 3.5rem; }
+  .exp-item {
+    display: grid; grid-template-columns: 200px 1fr;
+    gap: 3rem; padding: 2.5rem 0;
+    border-top: 0.5px solid var(--border);
+    position: relative;
+  }
+  .exp-item:last-child { border-bottom: 0.5px solid var(--border); }
+  .exp-meta { padding-top: 0.2rem; }
+  .exp-period {
+    font-size: 11px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-faint);
+    display: block; margin-bottom: 0.6rem;
+  }
+  .exp-company {
+    font-size: 13px; font-weight: 500; color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+  .exp-location {
+    font-size: 12px; color: var(--ink-faint);
+  }
+  .exp-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--ink); margin-bottom: 0.3rem;
+  }
+  .exp-type {
+    font-size: 12px; color: var(--ink-faint);
+    letter-spacing: 0.04em; margin-bottom: 1rem;
+    font-style: italic;
+  }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 14px; color: var(--ink-muted);
+    line-height: 1.65; padding: 0.3rem 0 0.3rem 1.2rem;
+    position: relative; border-bottom: 0.5px solid var(--border);
+  }
+  .exp-bullets li:last-child { border-bottom: none; }
+  .exp-bullets li::before {
+    content: ''; position: absolute;
+    left: 0; top: 0.85rem;
+    width: 5px; height: 5px;
+    border-radius: 50%; background: var(--accent);
+  }
+  .exp-bullets li strong { color: var(--ink); font-weight: 500; }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--paper-warm); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--border);
+    border: 0.5px solid var(--border);
+    margin-top: 3rem;
+  }
+  .project-card {
+    background: var(--paper-card);
+    padding: 2.2rem;
+    transition: background 0.2s;
+  }
+  .project-card:hover { background: var(--accent-light); }
+  .project-tag {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 1rem;
+  }
+  .project-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--ink); margin-bottom: 0.6rem;
+  }
+  .project-desc {
+    font-size: 13.5px; color: var(--ink-muted);
+    line-height: 1.7; margin-bottom: 1.4rem;
+  }
+  .project-outcomes {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+  .outcome-chip {
+    font-size: 11px; padding: 0.2rem 0.65rem;
+    background: var(--ink); color: var(--paper);
+    letter-spacing: 0.03em;
+  }
+
+  /* ── SKILLS ── */
+  #skills { border-top: 0.5px solid var(--border); }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2rem; margin-top: 3rem;
+  }
+  .skill-group h4 {
+    font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent);
+    font-weight: 500; margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-item {
+    font-size: 13px; color: var(--ink-muted);
+    padding: 0.3rem 0;
+    border-bottom: 0.5px solid var(--border);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .skill-item::before {
+    content: ''; flex-shrink: 0;
+    width: 4px; height: 4px;
+    background: var(--accent); border-radius: 50%;
+  }
+
+  /* ── AWARDS ── */
+  #awards { background: var(--ink); color: var(--paper); }
+  #awards .section-label { color: var(--gold); }
+  #awards .section-label::after { background: var(--gold); }
+  #awards h2.section-title { color: var(--paper); }
+  #awards h2.section-title em { color: var(--gold); }
+  .awards-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: rgba(255,255,255,0.08);
+    border: 0.5px solid rgba(255,255,255,0.08);
+    margin-top: 3rem;
+  }
+  .award-card {
+    padding: 2rem; background: var(--ink);
+    transition: background 0.2s;
+  }
+  .award-card:hover { background: rgba(255,255,255,0.04); }
+  .award-icon {
+    font-size: 1.4rem; margin-bottom: 0.8rem; display: block;
+  }
+  .award-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: var(--paper);
+    margin-bottom: 0.4rem;
+  }
+  .award-card p {
+    font-size: 13px; color: rgba(250,249,245,0.55);
+    line-height: 1.6;
+  }
+
+  /* ── CONTACT ── */
+  #contact { border-top: 0.5px solid var(--border); }
+  .contact-layout {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; margin-top: 3rem; align-items: start;
+  }
+  .contact-left p {
+    color: var(--ink-muted); font-size: 1rem;
+    line-height: 1.8; margin-bottom: 2rem;
+  }
+  .contact-details { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1rem; border: 0.5px solid var(--border);
+  }
+  .contact-item-label {
+    font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-faint);
+    min-width: 80px;
+  }
+  .contact-item-value {
+    font-size: 14px; color: var(--ink);
+    text-decoration: none;
+  }
+  .contact-item-value:hover { color: var(--accent); }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label {
+    font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-faint);
+  }
+  .form-group input, .form-group textarea {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; padding: 0.85rem 1rem;
+    border: 0.5px solid var(--border-strong);
+    background: var(--paper-card); color: var(--ink);
+    outline: none; transition: border-color 0.2s;
+    resize: vertical;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: var(--accent);
+  }
+  .form-group textarea { min-height: 130px; }
+  .btn-send {
+    align-self: flex-start;
+    padding: 0.85rem 2.5rem;
+    background: var(--accent); color: white;
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    border: none; cursor: pointer; transition: background 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-send:hover { background: var(--accent-dark); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--paper-warm);
+    border-top: 0.5px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex; align-items: center;
+    justify-content: space-between;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700; color: var(--ink);
+  }
+  .footer-copy {
+    font-size: 12px; color: var(--ink-faint); letter-spacing: 0.04em;
+  }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a {
+    font-size: 12px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-faint);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    background: var(--accent);
+    padding: 0.7rem 0; overflow: hidden;
+  }
+  .ticker-track {
+    display: flex; gap: 3rem; width: max-content;
+    animation: ticker 20s linear infinite;
+    font-size: 12px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: white;
+    font-weight: 500;
+  }
+  .ticker-track span { white-space: nowrap; }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── FADE IN ANIMATION ── */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links, .nav-cta { display: none; }
+    section { padding: 5rem 2rem; }
+    #hero { padding: 8rem 2rem 5rem; }
+    .hero-stats { position: static; margin-top: 3rem; justify-content: flex-start; }
+    .about-grid, .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .projects-grid, .awards-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">AP</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:akshit_p@ms.iitr.ac.in" class="nav-cta">Let's Connect</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-tag">MBA · IIT Roorkee</div>
+  <h1 class="hero-name">
+    Akshit<br><em>Panwar</em>
+  </h1>
+  <p class="hero-desc">
+    Research-driven strategy professional with 6 internships across FMCG, healthtech, EdTech, and public administration. Passionate about development consulting, public policy, and creating measurable societal impact.
+  </p>
+  <div class="hero-actions">
+    <a href="#experience" class="btn-primary">View My Work ↓</a>
+    <a href="mailto:akshit_p@ms.iitr.ac.in" class="btn-outline">Get In Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-number">6+</span>
+      <span class="stat-label">Internships</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">3</span>
+      <span class="stat-label">Key Projects</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">2+</span>
+      <span class="stat-label">Years IIT Roorkee</span>
+    </div>
+  </div>
+  <div class="hero-line"></div>
+  <div class="scroll-hint">
+    <span>scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span>Strategy & Analytics</span><span>✦</span>
+    <span>Public Policy</span><span>✦</span>
+    <span>Data-Driven Research</span><span>✦</span>
+    <span>Development Consulting</span><span>✦</span>
+    <span>Power BI · SQL · Python</span><span>✦</span>
+    <span>IIT Roorkee MBA</span><span>✦</span>
+    <span>Gold Medalist Powerlifter</span><span>✦</span>
+    <span>Strategy & Analytics</span><span>✦</span>
+    <span>Public Policy</span><span>✦</span>
+    <span>Data-Driven Research</span><span>✦</span>
+    <span>Development Consulting</span><span>✦</span>
+    <span>Power BI · SQL · Python</span><span>✦</span>
+    <span>IIT Roorkee MBA</span><span>✦</span>
+    <span>Gold Medalist Powerlifter</span><span>✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <h2 class="section-title">Strategy. <em>Research.</em> Impact.</h2>
+
+  <div class="about-grid">
+    <div class="about-text fade-up">
+      <p>
+        I'm Akshit Panwar, an MBA student at <strong>Indian Institute of Technology, Roorkee</strong>. With a background in pharmacy and an eye for systems thinking, I bridge analytical rigour with real-world strategy execution.
+      </p>
+      <p>
+        My 6 internships across FMCG, healthcare, EdTech, and public administration have sharpened my ability to turn complex data into clear decisions — whether that's redesigning procurement workflows, building KPI dashboards, or conducting field research in public hospitals.
+      </p>
+      <p>
+        Outside the boardroom, I'm a national-level powerlifter and Event Strategy Lead at IIT Roorkee's Cultural Club — managing activations that draw 2,500+ daily attendees.
+      </p>
+
+      <div class="about-highlights">
+        <div class="highlight-card">
+          <span class="highlight-num">6+</span>
+          <span class="highlight-text">Internships</span>
+        </div>
+        <div class="highlight-card">
+          <span class="highlight-num">5+</span>
+          <span class="highlight-text">Industries</span>
+        </div>
+        <div class="highlight-card">
+          <span class="highlight-num">35%</span>
+          <span class="highlight-text">Avg. Efficiency Gain</span>
+        </div>
+        <div class="highlight-card">
+          <span class="highlight-num">2.5K+</span>
+          <span class="highlight-text">Event Attendees</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-aside fade-up">
+      <h3>Education</h3>
+      <div class="edu-card">
+        <div class="edu-inst">Indian Institute of Technology, Roorkee</div>
+        <div class="edu-degree">MBA — Business Management</div>
+        <div class="edu-year">2024 – Present</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-inst">Dr. APJ Abdul Kalam Technical University</div>
+        <div class="edu-degree">B.Pharm — Pharmaceutical Sciences</div>
+        <div class="edu-year">2019 – 2023</div>
+      </div>
+
+      <h3 style="margin-top: 2rem;">Domain Interests</h3>
+      <div class="domain-tags" style="margin-top: 1rem;">
+        <span class="tag accent">Public Policy</span>
+        <span class="tag accent">Development Economics</span>
+        <span class="tag">MSME Growth</span>
+        <span class="tag">Sustainability</span>
+        <span class="tag">Digital/AI Strategy</span>
+        <span class="tag">Infrastructure</span>
+        <span class="tag">Consulting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Work Experience</div>
+  <h2 class="section-title">Where I've <em>Made Impact</em></h2>
+
+  <div class="exp-timeline">
+
+    <div class="exp-item fade-up">
+      <div class="exp-meta">
+        <span class="exp-period">May 2025 – Jul. 2025</span>
+        <div class="exp-company">Magan Foods Enterprise</div>
+        <div class="exp-location">Uttar Pradesh, India</div>
+      </div>
+      <div class="exp-content">
+        <h3>Strategy & Analytics Intern</h3>
+        <div class="exp-type">FMCG · Market Research, Data Analysis, Strategic Reporting</div>
+        <ul class="exp-bullets">
+          <li>Conducted secondary research on FMCG demand and supply trends across <strong>20+ SKUs</strong>, improving forecast accuracy by <strong>18%</strong>.</li>
+          <li>Prepared analytical reports and KPI dashboards in Power BI, directly informing <strong>2 strategic planning decisions</strong>.</li>
+          <li>Supported cross-functional stakeholder interactions by delivering data-driven presentations to <strong>3 leadership teams</strong>.</li>
+          <li>Identified operational inefficiencies through structured analysis, reducing delivery delays by <strong>12%</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-up">
+      <div class="exp-meta">
+        <span class="exp-period">Jan. 2025 – Mar. 2025</span>
+        <div class="exp-company">Bliss and Birch</div>
+        <div class="exp-location">Delhi NCR, India</div>
+      </div>
+      <div class="exp-content">
+        <h3>Research & Commercial Advisory Intern</h3>
+        <div class="exp-type">Retail/FMCG · Vendor Research, Cost-Benefit Analysis, Process Consulting</div>
+        <ul class="exp-bullets">
+          <li>Executed primary vendor research across <strong>10+ suppliers</strong>, building evaluation models that improved accuracy by <strong>20%</strong>.</li>
+          <li>Performed cost-benefit analysis generating <strong>INR 80,000+</strong> in savings, presenting findings to senior stakeholders.</li>
+          <li>Mapped and redesigned procurement workflows, reducing end-to-end cycle time by <strong>15%</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-up">
+      <div class="exp-meta">
+        <span class="exp-period">Dec. 2024 – Feb. 2025</span>
+        <div class="exp-company">Verveta</div>
+        <div class="exp-location">Delhi NCR, India</div>
+      </div>
+      <div class="exp-content">
+        <h3>Consumer Research & Insights Intern</h3>
+        <div class="exp-type">Healthtech · Primary Research, Data Analysis, Stakeholder Reporting</div>
+        <ul class="exp-bullets">
+          <li>Designed and executed <strong>5+ research experiments</strong> analysing consumer behaviour, lifting engagement by <strong>25%</strong>.</li>
+          <li>Synthesised CRM and analytics datasets into actionable insights, improving audience targeting precision by <strong>20%</strong>.</li>
+          <li>Compiled visual reports and dashboards tracking acquisition, retention, and conversion across <strong>3 channels</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-up">
+      <div class="exp-meta">
+        <span class="exp-period">Nov. 2023 – Mar. 2024</span>
+        <div class="exp-company">Edukon</div>
+        <div class="exp-location">Delhi NCR, India</div>
+      </div>
+      <div class="exp-content">
+        <h3>Research & Strategy Analyst Intern</h3>
+        <div class="exp-type">EdTech · Secondary Research, Demand Modelling, Knowledge Management</div>
+        <ul class="exp-bullets">
+          <li>Modelled demand and retention trends across <strong>5 cohorts</strong>, synthesising findings into structured strategy reports.</li>
+          <li>Developed MIS knowledge repositories tracking <strong>8+ performance indicators</strong>, cutting reporting turnaround by <strong>30%</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-up">
+      <div class="exp-meta">
+        <span class="exp-period">Jan. 2023 – Feb. 2023</span>
+        <div class="exp-company">Akums Drugs</div>
+        <div class="exp-location">Uttarakhand, India</div>
+      </div>
+      <div class="exp-content">
+        <h3>Regulatory Research & Compliance Intern</h3>
+        <div class="exp-type">Pharmaceutical · Regulatory Analysis, GMP/FDA Compliance, Audit Reporting</div>
+        <ul class="exp-bullets">
+          <li>Researched GMP/FDA regulatory frameworks across <strong>2 product lines</strong>, improving audit readiness by <strong>10%</strong>.</li>
+          <li>Restructured compliance reporting frameworks, trimming audit preparation time by <strong>30%</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-up">
+      <div class="exp-meta">
+        <span class="exp-period">Jan. 2022 – Feb. 2022</span>
+        <div class="exp-company">District Government Hospital</div>
+        <div class="exp-location">Uttar Pradesh, India</div>
+      </div>
+      <div class="exp-content">
+        <h3>Public Sector Research & Operations Intern</h3>
+        <div class="exp-type">Public Administration · Field Research, Stakeholder Engagement, Public Service Analysis</div>
+        <ul class="exp-bullets">
+          <li>Undertook field research across <strong>5 public service departments</strong>, identifying systemic gaps and improving satisfaction by <strong>27%</strong>.</li>
+          <li>Engaged with frontline staff and administrators to co-develop scheduling solutions, lowering planning errors by <strong>15%</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Key Projects</div>
+  <h2 class="section-title">Work I'm <em>Proud Of</em></h2>
+
+  <div class="projects-grid">
+    <div class="project-card fade-up">
+      <div class="project-tag">Hackathon · Mar 2026</div>
+      <h3>Clinical AI Reliability Research</h3>
+      <p class="project-desc">Formulated a research framework evaluating AI reliability in clinical data extraction across 14 analytical dimensions for the HILabs Hackathon.</p>
+      <div class="project-outcomes">
+        <span class="outcome-chip">CRI Report</span>
+        <span class="outcome-chip">35% Error Reduction</span>
+        <span class="outcome-chip">Statistical Methods</span>
+      </div>
+    </div>
+    <div class="project-card fade-up">
+      <div class="project-tag">Analytics · Nov 2025 – Jan 2026</div>
+      <h3>SQL Data Warehouse & Analytics</h3>
+      <p class="project-desc">Architected a Bronze–Silver–Gold ETL pipeline with star schema modelling and launched Power BI KPI dashboards over the warehouse.</p>
+      <div class="project-outcomes">
+        <span class="outcome-chip">Star Schema</span>
+        <span class="outcome-chip">40% Less Manual Work</span>
+        <span class="outcome-chip">Power BI</span>
+      </div>
+    </div>
+    <div class="project-card fade-up">
+      <div class="project-tag">Dashboard · Nov 2022 – Jan 2023</div>
+      <h3>E-Commerce Financial Performance Dashboard</h3>
+      <p class="project-desc">Constructed a Tableau dashboard tracking revenue trends and category KPIs for an e-commerce client, improving reporting speed significantly.</p>
+      <div class="project-outcomes">
+        <span class="outcome-chip">Tableau</span>
+        <span class="outcome-chip">25% Faster Reports</span>
+        <span class="outcome-chip">KPI Tracking</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Skills & Tools</div>
+  <h2 class="section-title">My <em>Toolkit</em></h2>
+
+  <div class="skills-grid fade-up">
+    <div class="skill-group">
+      <h4>Research & Analysis</h4>
+      <div class="skill-item">Primary Research</div>
+      <div class="skill-item">Secondary Research</div>
+      <div class="skill-item">Policy Analysis</div>
+      <div class="skill-item">Data Collection</div>
+      <div class="skill-item">Statistical Analysis</div>
+      <div class="skill-item">Report Writing</div>
+    </div>
+    <div class="skill-group">
+      <h4>Data & Reporting</h4>
+      <div class="skill-item">Power BI</div>
+      <div class="skill-item">Tableau</div>
+      <div class="skill-item">SQL</div>
+      <div class="skill-item">Python</div>
+      <div class="skill-item">MS Excel</div>
+      <div class="skill-item">Data Visualization</div>
+    </div>
+    <div class="skill-group">
+      <h4>Consulting & Strategy</h4>
+      <div class="skill-item">Business Strategy</div>
+      <div class="skill-item">Stakeholder Engagement</div>
+      <div class="skill-item">Cost-Benefit Analysis</div>
+      <div class="skill-item">Process Improvement</div>
+      <div class="skill-item">Knowledge Management</div>
+      <div class="skill-item">KPI Dashboards</div>
+    </div>
+    <div class="skill-group">
+      <h4>Tools & Platforms</h4>
+      <div class="skill-item">Google Workspace</div>
+      <div class="skill-item">JIRA</div>
+      <div class="skill-item">Notion</div>
+      <div class="skill-item">GitHub</div>
+      <div class="skill-item">HubSpot CRM</div>
+      <div class="skill-item">Salesforce CRM</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 2.5rem; padding-top: 2.5rem; border-top: 0.5px solid var(--border);">
+    <div class="section-label" style="margin-bottom: 1rem;">Certifications</div>
+    <div class="domain-tags">
+      <span class="tag accent">Lean Six Sigma – Process & Strategy</span>
+      <span class="tag accent">Capstone 2.0 Business Simulation</span>
+      <span class="tag accent">Product Management</span>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-label">Achievements</div>
+  <h2 class="section-title">Beyond the <em>Desk</em></h2>
+
+  <div class="awards-grid">
+    <div class="award-card fade-up">
+      <span class="award-icon">🥇</span>
+      <h3>National Powerlifting Champion</h3>
+      <p>Gold Medal at the National Powerlifting Championship, 2023.</p>
+    </div>
+    <div class="award-card fade-up">
+      <span class="award-icon">🥈</span>
+      <h3>UP State Powerlifting – Silver</h3>
+      <p>Silver Medal at the Uttar Pradesh State Powerlifting Championship, 2021.</p>
+    </div>
+    <div class="award-card fade-up">
+      <span class="award-icon">🎭</span>
+      <h3>Event Strategy Lead – IIT Roorkee</h3>
+      <p>Led Cultural Club events (2024–26) with 2,500+ daily attendees, overseeing large-scale activations end-to-end.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <h2 class="section-title">Let's <em>Connect</em></h2>
+
+  <div class="contact-layout">
+    <div class="contact-left fade-up">
+      <p>
+        I'm always open to new opportunities, collaborations, and interesting conversations — whether around consulting, policy, data, or even powerlifting. Feel free to reach out!
+      </p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <span class="contact-item-label">Email</span>
+          <a href="mailto:akshit_p@ms.iitr.ac.in" class="contact-item-value">akshit_p@ms.iitr.ac.in</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">Phone</span>
+          <a href="tel:+916396301232" class="contact-item-value">+91 63963 01232</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">Location</span>
+          <span class="contact-item-value">IIT Roorkee, Uttarakhand 🇮🇳</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">GitHub</span>
+          <a href="https://github.com/akshit-panwar-art" target="_blank" class="contact-item-value">github.com/akshit-panwar-art</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">LinkedIn</span>
+          <a href="https://linkedin.com/in/akshit-iitr" target="_blank" class="contact-item-value">linkedin.com/in/akshit-iitr</a>
+        </div>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="contact-form">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="How can I help?">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell me about your opportunity or project..."></textarea>
+        </div>
+        <button class="btn-send" onclick="alert('Thanks! Message noted — please email directly at akshit_p@ms.iitr.ac.in for fastest response.')">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Akshit Panwar</div>
+  <div class="footer-copy">© 2025 Akshit Panwar · MBA, IIT Roorkee</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+    <a href="https://github.com/akshit-panwar-art" target="_blank">GitHub</a>
+    <a href="https://linkedin.com/in/akshit-iitr" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const scrolled = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('progress-bar').style.width = scrolled + '%';
+  });
+
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Smooth scroll for nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
